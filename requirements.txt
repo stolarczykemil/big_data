@@ -1,0 +1,4 @@
+requests>=2.31
+pandas>=2.0
+pyspark>=3.5
+matplotlib>=3.7
