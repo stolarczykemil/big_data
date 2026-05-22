@@ -6,10 +6,6 @@
 derby.log
 metastore_db/
 
-# dane surowe i przetworzone (duże pliki, nie do repo)
-data/raw/
-data/processed/
-
 # PDF-y
 *.pdf
 
