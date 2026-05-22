@@ -1,0 +1,14 @@
+=== RAPORT: WSTĘPNA ANALIZA DANYCH PSE + PVGIS (Lipiec) ===
+
+Zbadano próbkę danych obejmującą 744 godzinnych obserwacji.
+
+1. KLUCZOWE KORELACJE (Współczynnik Pearsona):
+ - Cena RCE vs Nasłonecznienie (PVGIS): -0.39
+ - Cena RCE vs Rzeczywista generacja PV (PSE): -0.50
+ - Rzeczywista generacja PV vs Nasłonecznienie (Model PVGIS): 0.72
+
+2. WNIOSKI Z ANALIZY:
+ - Korelacja między ceną (RCE) a generacją PV jest ujemna. Oznacza to zjawisko tzw. kanibalizacji cenowej OZE:
+   w godzinach najwyższej produkcji ze słońca (środek dnia), nadpodaż taniej energii drastycznie obniża ceny hurtowe na rynku.
+ - Średni profil dobowy (wykres 03) wyraźnie ukazuje kształt tzw. 'krzywej kaczki' (duck curve). Najniższe ceny notowane są ok. godz. 12:00-14:00, podczas gdy najwyższe wieczorem (szczyt zapotrzebowania, spadek generacji PV).
+ - Istnieje bardzo silna korelacja między teoretycznym nasłonecznieniem z PVGIS a faktyczną generacją raportowaną przez PSE, co potwierdza wysoką jakość połączonego zbioru danych.
