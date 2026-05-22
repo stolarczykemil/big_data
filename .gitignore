@@ -1,0 +1,24 @@
+# środowisko
+.venv/
+.claude/
+
+# Spark temporary files
+derby.log
+metastore_db/
+
+# dane surowe i przetworzone (duże pliki, nie do repo)
+data/raw/
+data/processed/
+
+# PDF-y
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# system
+.DS_Store
+Thumbs.db
