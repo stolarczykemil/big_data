@@ -1,0 +1,7 @@
+NAME           IMAGE                                             COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+datanode1      bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode1      28 minutes ago   Up 28 minutes (healthy)   9864/tcp
+datanode2      bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   datanode2      28 minutes ago   Up 28 minutes (healthy)   9864/tcp
+mongodb        mongo:7.0                                         "docker-entrypoint.s…"   mongodb        28 minutes ago   Up 28 minutes             0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+namenode       bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   namenode       28 minutes ago   Up 28 minutes (healthy)   0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp, 0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+spark-master   bde2020/spark-master:3.0.0-hadoop3.2              "/bin/bash /master.sh"   spark-master   28 minutes ago   Up 28 minutes             0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 6066/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+spark-worker   bde2020/spark-worker:3.0.0-hadoop3.2              "/bin/bash /worker.sh"   spark-worker   28 minutes ago   Up 28 minutes             8081/tcp

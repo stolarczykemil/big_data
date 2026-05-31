@@ -1,0 +1,148 @@
+# docker-compose.yml
+# Stos Big Data dla projektu pv-bigdata
+# Obrazy: bde2020/hadoop (NameNode + 2 DataNode) + bde2020/spark + MongoDB
+# Uruchomienie: docker compose up -d
+# Wyłączenie:   docker compose down
+# Wyłącz+usuń dane: docker compose down -v
+
+services:
+
+  # ─── HDFS NameNode ────────────────────────────────────────────────────────
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    restart: unless-stopped
+    ports:
+      - "9870:9870"   # NameNode Web UI
+      - "9000:9000"   # HDFS RPC (hdfs://namenode:9000)
+    env_file:
+      - ./hadoop.env
+    environment:
+      CLUSTER_NAME: pv-bigdata
+      HADOOP_HEAPSIZE: "512"
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+
+  # ─── HDFS DataNode 1 ──────────────────────────────────────────────────────
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode1
+    restart: unless-stopped
+    depends_on:
+      - namenode
+    env_file:
+      - ./hadoop.env
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+      HADOOP_HEAPSIZE: "256"
+    volumes:
+      - datanode1_data:/hadoop/dfs/data
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 450m
+
+  # ─── HDFS DataNode 2 ──────────────────────────────────────────────────────
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode2
+    restart: unless-stopped
+    depends_on:
+      - namenode
+    env_file:
+      - ./hadoop.env
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+      HADOOP_HEAPSIZE: "256"
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 450m
+
+  # ─── Spark Master ─────────────────────────────────────────────────────────
+  # bde2020/spark-master jest z tego samego ekosystemu co hadoop (bde2020),
+  # ma wbudowane biblioteki klienta HDFS i działa razem z bde2020/hadoop.
+  spark-master:
+    image: bde2020/spark-master:3.0.0-hadoop3.2
+    container_name: spark-master
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # Spark Master Web UI
+      - "7077:7077"   # Spark Master RPC
+    environment:
+      INIT_DAEMON_STEP: setup_spark
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+      HADOOP_USER_NAME: root
+      PYSPARK_PYTHON: python3
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/data
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 900m
+
+  # ─── Spark Worker ─────────────────────────────────────────────────────────
+  spark-worker:
+    image: bde2020/spark-worker:3.0.0-hadoop3.2
+    container_name: spark-worker
+    restart: unless-stopped
+    depends_on:
+      - spark-master
+    environment:
+      SPARK_MASTER: spark://spark-master:7077
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+      SPARK_WORKER_MEMORY: 1g
+      SPARK_WORKER_CORES: "2"
+      HADOOP_USER_NAME: root
+      PYSPARK_PYTHON: python3
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 1500m
+
+  # ─── MongoDB ──────────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: pv_bigdata
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - bigdata-net
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+# ─── Sieć ─────────────────────────────────────────────────────────────────
+networks:
+  bigdata-net:
+    driver: bridge
+
+# ─── Wolumeny ─────────────────────────────────────────────────────────────
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  mongo_data:

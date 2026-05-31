@@ -1,0 +1,61 @@
+docker exec namenode hdfs dfsadmin -report
+Configured Capacity: 2162202353664 (1.97 TB)
+Present Capacity: 2016926302208 (1.83 TB)
+DFS Remaining: 2016917700608 (1.83 TB)
+DFS Used: 8601600 (8.20 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+        Under replicated blocks: 4
+        Blocks with corrupt replicas: 0
+        Missing blocks: 0
+        Missing blocks (with replication factor 1): 0
+        Low redundancy blocks with highest priority to recover: 0
+        Pending deletion blocks: 0
+Erasure Coded Block Groups:
+        Low redundancy block groups: 0
+        Block groups with corrupt internal blocks: 0
+        Missing block groups: 0
+        Low redundancy blocks with highest priority to recover: 0
+        Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (2):
+
+Name: 172.19.0.5:9866 (datanode1.big_data_bigdata-net)
+Hostname: dc7c7c2eb929
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 4300800 (4.10 MB)
+Non DFS Used: 17645670400 (16.43 GB)
+DFS Remaining: 1008458850304 (939.20 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 93.28%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 1
+Last contact: Sun May 31 15:14:44 UTC 2026
+Last Block Report: Sun May 31 14:50:30 UTC 2026
+Num of Blocks: 7
+
+
+Name: 172.19.0.6:9866 (datanode2.big_data_bigdata-net)
+Hostname: d8df46c7b771
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 4300800 (4.10 MB)
+Non DFS Used: 17645670400 (16.43 GB)
+DFS Remaining: 1008458850304 (939.20 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 93.28%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 1
+Last contact: Sun May 31 15:14:44 UTC 2026
+Last Block Report: Sun May 31 14:50:30 UTC 2026
+Num of Blocks: 7

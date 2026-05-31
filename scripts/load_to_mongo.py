@@ -8,12 +8,14 @@ Formaty:
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
 from pymongo import MongoClient
 
-MONGO_URI = "mongodb://localhost:27017"
+# localhost:27017 działa z WSL (port zmapowany); mongodb:27017 wewnątrz Docker sieci
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = "pv_bigdata"
 RAW_DIR = Path(__file__).parent.parent / "data" / "raw"
 
